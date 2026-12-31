@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T12:16:04.788Z",
+  "updatedAt": "2026-12-31T12:16:46.442Z",
   "articles": [
     {
       "slug": "scp-7999",
@@ -177,24 +177,6 @@
       "updatedBy": "",
       "createdAt": "2026-06-05T11:00:00.000Z",
       "updatedAt": "2026-12-08T15:45:00.000Z"
-    },
-    {
-      "slug": "scp-9999",
-      "number": "SCP-9999",
-      "title": "Проверка публикации",
-      "objectClass": "Safe",
-      "status": "contained",
-      "clearance": "2/9999",
-      "tags": [],
-      "excerpt": "Служебный документ, созданный автоматической проверкой публикации на живом сайте.",
-      "containment": "Доступ к документу ограничен. Проверка выполняется автоматически и удаляется сразу после завершения.",
-      "description": "Объект не существует. Документ предназначен исключительно для проверки цепочки публикации: терминал → GitHub Contents API → GitHub Pages.",
-      "addendum": "",
-      "featured": false,
-      "author": "vkhorny",
-      "updatedBy": "vkhorny",
-      "createdAt": "2026-12-31T12:16:04.788Z",
-      "updatedAt": "2026-12-31T12:16:04.788Z"
     }
   ]
 }
