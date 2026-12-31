@@ -113,7 +113,7 @@ npm start
 ## Тесты
 
 ```bash
-npm test          # модульные тесты: utils, markdown, articles, api/store/auth
+npm test          # модульные тесты: utils, markdown, articles, api/store/auth (node --test "tests/*.test.mjs")
 npm install       # один раз: devDependency playwright-core для e2e
 npm run test:e2e  # сквозной сценарий в установленном Edge/Chrome с моком GitHub API
 ```
