@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Фонд SCP — Архив документов</title>
+  <meta name="description" content="Публичный архив документов Фонда SCP: описания аномальных объектов, условия содержания и материалы исследований. Чтение открыто для всех, публикация — только для сотрудников.">
+  <meta name="theme-color" content="#07090b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Фонд SCP · Архив документов">
+  <meta property="og:title" content="Фонд SCP — Архив документов">
+  <meta property="og:description" content="Защищать. Сдерживать. Сохранять. Публичный архив документов об аномальных объектах.">
+  <meta property="og:url" content="https://vkhorny.github.io/scp-foundation/">
+  <meta property="og:image" content="https://vkhorny.github.io/scp-foundation/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://vkhorny.github.io/scp-foundation/">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page page--home">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Фонд SCP — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+            <g stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+              <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+              <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+            </g>
+            <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ФОНД SCP</strong>
+          <small>Архив документов</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home" aria-current="page">Главная</a>
+        <a href="archive.html" data-nav="archive">Архив</a>
+        <a href="#about">О Фонде</a>
+        <a href="#access">Доступ</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="net-status"><span class="net-status__dot" aria-hidden="true"></span>Сеть защищена</span>
+        <a class="staff-link" href="login.html" data-staff-link aria-label="Вход для сотрудников">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Вход для сотрудников</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg class="icon nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__backdrop" aria-hidden="true">
+        <div class="grid-lines"></div>
+        <div class="hero__glow hero__glow--one"></div>
+        <div class="hero__glow hero__glow--two"></div>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">Архив документов · Публичный доступ</p>
+          <h1 class="hero__title reveal" id="hero-title">
+            Защищать.<br>
+            Сдерживать.<br>
+            <span class="text-accent">Сохранять.</span>
+          </h1>
+          <p class="lead hero__lead reveal">
+            Фонд SCP существует, чтобы человечество могло жить в неведении о том, что скрывается по ту сторону привычного. Здесь собраны документы об объектах, которые мы не можем себе позволить игнорировать.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--primary btn--lg" href="archive.html">
+              Открыть архив
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#featured">Досье объекта</a>
+          </div>
+
+          <dl class="hero__stats reveal">
+            <div class="hero-stat">
+              <dt>Объектов в архиве</dt>
+              <dd data-stat-total>08</dd>
+            </div>
+            <div class="hero-stat">
+              <dt>Классов сдерживания</dt>
+              <dd data-stat-classes>05</dd>
+            </div>
+            <div class="hero-stat">
+              <dt>Режим просмотра</dt>
+              <dd class="hero-stat__text">Открытый</dd>
+            </div>
+          </dl>
+
+          <p class="hero__note reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Читать документы может каждый. Создавать и изменять их — только сотрудники после входа.
+          </p>
+        </div>
+
+        <div class="hero__visual reveal" aria-label="Досье объекта месяца">
+          <div class="hero-orbit" aria-hidden="true">
+            <span class="hero-orbit__ring hero-orbit__ring--outer"></span>
+            <span class="hero-orbit__ring hero-orbit__ring--mid"></span>
+            <span class="hero-orbit__ring hero-orbit__ring--inner"></span>
+            <span class="hero-orbit__cross hero-orbit__cross--h"></span>
+            <span class="hero-orbit__cross hero-orbit__cross--v"></span>
+            <span class="hero-orbit__emblem">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+                <g stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+                  <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+                  <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+                </g>
+                <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="hero-orbit__label hero-orbit__label--top">DOC.1420</span>
+            <span class="hero-orbit__label hero-orbit__label--bottom">56°14′ N / 58°11′ E</span>
+          </div>
+
+          <article class="hero-dossier" data-hero-dossier data-class="euclid">
+            <div class="hero-dossier__bar">
+              <span class="hero-dossier__label">Досье объекта</span>
+              <span class="hero-dossier__live"><i aria-hidden="true"></i>В архиве</span>
+            </div>
+            <div class="hero-dossier__head">
+              <span class="hero-dossier__number" data-hero-number>SCP-1420</span>
+              <span data-hero-class>
+                <span class="class-badge class-badge--euclid"><span class="class-badge__mark" aria-hidden="true"></span>Euclid</span>
+              </span>
+            </div>
+            <h2 class="hero-dossier__title" data-hero-title>Тихий этаж</h2>
+            <p class="hero-dossier__excerpt" data-hero-excerpt>Лестничная площадка, которая иногда появляется между седьмым и восьмым этажами. На ней не работает ни один звук — и чем дольше вы там остаётесь, тем меньше помните о том, кем были.</p>
+            <div class="hero-dossier__foot">
+              <span class="hero-dossier__status" data-hero-status>
+                <span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Содержится</span>
+              </span>
+              <a class="hero-dossier__link" href="article.html?slug=scp-1420" data-hero-link>
+                Читать документ
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+            <span class="hero-dossier__stamp" aria-hidden="true">PUBLIC COPY</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Бегущая строка ===================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" data-ticker>
+        <div class="ticker__group">
+          <span class="ticker__item"><b>SCP-1420</b><span>Euclid</span><span class="ticker__status">Содержится</span></span><span class="ticker__sep">◆</span>
+          <span class="ticker__item"><b>SCP-3117</b><span>Keter</span><span class="ticker__status ticker__status--danger">Не локализован</span></span><span class="ticker__sep">◆</span>
+          <span class="ticker__item"><b>SCP-7999</b><span>Apollyon</span><span class="ticker__status ticker__status--warn">Под наблюдением</span></span><span class="ticker__sep">◆</span>
+          <span class="ticker__item"><b>SCP-0880</b><span>Thaumiel</span><span class="ticker__status">Содержится</span></span><span class="ticker__sep">◆</span>
+        </div>
+        <div class="ticker__group">
+          <span class="ticker__item"><b>SCP-1420</b><span>Euclid</span><span class="ticker__status">Содержится</span></span><span class="ticker__sep">◆</span>
+          <span class="ticker__item"><b>SCP-3117</b><span>Keter</span><span class="ticker__status ticker__status--danger">Не локализован</span></span><span class="ticker__sep">◆</span>
+          <span class="ticker__item"><b>SCP-7999</b><span>Apollyon</span><span class="ticker__status ticker__status--warn">Под наблюдением</span></span><span class="ticker__sep">◆</span>
+          <span class="ticker__item"><b>SCP-0880</b><span>Thaumiel</span><span class="ticker__status">Содержится</span></span><span class="ticker__sep">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== Объект месяца ===================== -->
+    <section class="section featured" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <article class="featured-card reveal" data-featured-card data-class="euclid">
+          <div class="featured-card__cover">
+            <div class="featured-card__cover-top">
+              <span class="featured-card__kicker">Объект месяца</span>
+              <span class="featured-card__seal" aria-hidden="true">SCP</span>
+            </div>
+            <div class="featured-card__cover-center">
+              <span class="featured-card__big-number" data-featured-number>1420</span>
+              <span class="featured-card__prefix">SCP—</span>
+              <div class="featured-card__cover-badges">
+                <span data-featured-class>
+                  <span class="class-badge class-badge--euclid class-badge--lg"><span class="class-badge__mark" aria-hidden="true"></span>Euclid</span>
+                </span>
+                <span data-featured-cover-status>
+                  <span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Содержится</span>
+                </span>
+              </div>
+            </div>
+            <div class="featured-card__cover-bottom">
+              <span>Досье куратора</span>
+              <span data-featured-cover-date>21.12.2026</span>
+            </div>
+            <div class="featured-card__watermark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+                <g stroke="currentColor" stroke-width="4" stroke-linecap="square">
+                  <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+                  <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+                  <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+                </g>
+                <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="featured-card__content">
+            <p class="eyebrow">Досье под грифом</p>
+            <h2 class="featured-card__title" id="featured-title" data-featured-heading>SCP-1420 «Тихий этаж»</h2>
+            <p class="featured-card__excerpt" data-featured-excerpt>Лестничная площадка, которая иногда появляется между седьмым и восьмым этажами. На ней не работает ни один звук — и чем дольше вы там остаётесь, тем меньше помните о том, кем были.</p>
+
+            <dl class="featured-card__facts">
+              <div>
+                <dt>Класс объекта</dt>
+                <dd data-featured-fact-class>Euclid</dd>
+              </div>
+              <div>
+                <dt>Уровень допуска</dt>
+                <dd data-featured-clearance>3/1420</dd>
+              </div>
+              <div>
+                <dt>Куратор</dt>
+                <dd data-featured-author>Н. Соколова</dd>
+              </div>
+              <div>
+                <dt>Дата регистрации</dt>
+                <dd data-featured-date>14.10.2026</dd>
+              </div>
+            </dl>
+
+            <div class="featured-card__tags" data-featured-tags>
+              <span class="tag">#пространство</span>
+              <span class="tag">#звук</span>
+              <span class="tag">#здание</span>
+            </div>
+
+            <div class="featured-card__actions">
+              <a class="btn btn--primary" href="article.html?slug=scp-1420" data-featured-link>
+                Читать документ
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="archive.html">Весь архив</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== Свежие документы ================== -->
+    <section class="section section--tight latest" aria-labelledby="latest-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__main">
+            <p class="eyebrow">Поступления в архив</p>
+            <h2 class="section-title" id="latest-title">Свежие документы</h2>
+            <p class="section-desc">Материалы, недавно добавленные в открытый архив. Каждый документ проходит проверку перед публикацией.</p>
+          </div>
+          <div class="section-head__aside">
+            <a class="text-link" href="archive.html">
+              Весь архив
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="docs-grid stagger" id="latest-grid" data-latest-grid aria-live="polite">
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton sk-badge"></div><div class="skeleton sk-title sk-w-80"></div><div class="skeleton sk-line sk-w-100"></div><div class="skeleton sk-line sk-w-92"></div><div class="skeleton sk-line sk-w-64"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton sk-badge"></div><div class="skeleton sk-title sk-w-70"></div><div class="skeleton sk-line sk-w-100"></div><div class="skeleton sk-line sk-w-88"></div><div class="skeleton sk-line sk-w-72"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton sk-badge"></div><div class="skeleton sk-title sk-w-86"></div><div class="skeleton sk-line sk-w-100"></div><div class="skeleton sk-line sk-w-96"></div><div class="skeleton sk-line sk-w-54"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== О Фонде =========================== -->
+    <section class="section section--alt about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__copy reveal">
+          <p class="eyebrow">О Фонде</p>
+          <h2 class="section-title" id="about-title">Мы не существуем.<br>Нас нет.</h2>
+          <p class="about__lead">Фонд SCP — внеправительственная организация, которая занимается выявлением, изучением и сдерживанием аномальных объектов. Мы не ищем славы и не просим благодарности. Наша задача — чтобы обычный мир продолжал жить по обычным законам.</p>
+          <p class="about__text">Этот архив — публичная часть наших исследований. Документы, представленные здесь, рассекречены и доступны каждому: читайте, изучайте, сопоставляйте. Но у архива есть и служебная сторона: пополнять его могут только сотрудники Фонда.</p>
+          <blockquote class="about__quote">
+            <p>«Мы работаем в темноте, чтобы другие могли жить в свете».</p>
+            <cite>— из внутреннего устава Фонда</cite>
+          </blockquote>
+        </div>
+
+        <div class="principles stagger">
+          <article class="principle reveal">
+            <span class="principle__num">01</span>
+            <div class="principle__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Защищать</h3>
+            <p>Скрывать правду от тех, кто к ней не готов, и защищать людей от аномалий, которые они не в состоянии понять.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle__num">02</span>
+            <div class="principle__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+            </div>
+            <h3>Сдерживать</h3>
+            <p>Изучать, локализовать и удерживать объекты, представляющие угрозу, — независимо от их природы и происхождения.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle__num">03</span>
+            <div class="principle__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5V5.5Z"/><path d="M12 6v13.5"/></svg>
+            </div>
+            <h3>Сохранять</h3>
+            <p>Беречь знания, опыт и само человечество. Даже если для этого придётся стереть память о собственном существовании.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Доступ ============================ -->
+    <section class="section access" id="access" aria-labelledby="access-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__main">
+            <p class="eyebrow">Разграничение доступа</p>
+            <h2 class="section-title" id="access-title">Открыто для чтения.<br>Закрыто для правок.</h2>
+            <p class="section-desc">Архив разделён на две зоны. Публичная доступна всем без регистрации. Служебная — только сотрудникам Фонда, которые прошли проверку и получили ключ доступа.</p>
+          </div>
+        </div>
+
+        <div class="access-grid stagger">
+          <article class="access-card access-card--public reveal">
+            <div class="access-card__head">
+              <span class="access-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5V5.5Z"/><path d="M12 6v13.5"/></svg>
+              </span>
+              <div>
+                <p class="access-card__label">Публичный доступ</p>
+                <h3 class="access-card__title">Читать может каждый</h3>
+              </div>
+              <span class="access-card__badge">Без входа</span>
+            </div>
+            <ul class="access-list">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Полный доступ ко всем документам архива</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Поиск и фильтрация по классам и меткам</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Без регистрации, аккаунтов и сбора данных</li>
+              <li class="access-list__denied"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>Публикация и редактирование недоступны</li>
+            </ul>
+            <div class="access-card__foot">
+              <a class="btn btn--ghost btn--block" href="archive.html">Перейти в архив</a>
+            </div>
+          </article>
+
+          <article class="access-card access-card--staff reveal">
+            <div class="access-card__head">
+              <span class="access-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg>
+              </span>
+              <div>
+                <p class="access-card__label">Служебный доступ</p>
+                <h3 class="access-card__title">Терминал сотрудника</h3>
+              </div>
+              <span class="access-card__badge access-card__badge--accent">Только сотрудники</span>
+            </div>
+            <ul class="access-list">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Вход по защищённому ключу GitHub</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Создание, редактирование и удаление документов</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Публикация напрямую в репозиторий сайта</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Полная история изменений сохраняется в коммитах</li>
+            </ul>
+            <div class="access-card__foot">
+              <a class="btn btn--primary btn--block" href="login.html" data-staff-link aria-label="Вход для сотрудников">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <span>Войти как сотрудник</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="access__note reveal">
+          Доступ выдаёт администратор архива через репозиторий на GitHub. Ключ доступа хранится только в текущей вкладке браузера и не передаётся на сторонние серверы.
+          <a class="text-link" href="login.html#howto">Как получить доступ <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Фонд SCP — на главную">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+                <g stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+                  <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+                  <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+                </g>
+                <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>ФОНД SCP</strong>
+              <small>Архив документов</small>
+            </span>
+          </a>
+          <p class="footer-about">Публичный архив документов об аномальных объектах. Читайте, изучайте, храните тайну — так же, как это делаем мы.</p>
+          <p class="footer-motto">Secure · Contain · Protect</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Разделы</h3>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="archive.html">Архив документов</a></li>
+            <li><a href="index.html#about">О Фонде</a></li>
+            <li><a href="index.html#access">Разграничение доступа</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Сотрудникам</h3>
+          <ul>
+            <li><a href="login.html">Вход в терминал</a></li>
+            <li><a href="staff.html">Панель управления</a></li>
+            <li><a href="login.html#howto">Как получить доступ</a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" data-repo-link>Репозиторий сайта<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Статус архива</h3>
+          <p class="footer-note">Архив работает в открытом режиме. Служебная зона доступна только авторизованным сотрудникам.</p>
+          <span class="footer-status">Система в норме</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Фонд SCP · Фан-проект по вселенной SCP Foundation.</p>
+        <div class="footer-bottom__meta">
+          <span>Материалы: <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></span>
+          <span>Дизайн и код: архив «Фонд SCP»</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "scp-foundation-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Фонд SCP · Архив документов — статический сайт с публичным архивом и терминалом сотрудника на GitHub API",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

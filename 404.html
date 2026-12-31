@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/scp-foundation/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>404 — Страница не найдена — Фонд SCP</title>
+  <meta name="description" content="Запрошенная страница отсутствует в архиве Фонда SCP.">
+  <meta name="theme-color" content="#07090b">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page page--error">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Фонд SCP — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+            <g stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+              <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+              <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+            </g>
+            <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ФОНД SCP</strong>
+          <small>Архив документов</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="archive.html" data-nav="archive">Архив</a>
+        <a href="index.html#about">О Фонде</a>
+        <a href="index.html#access">Доступ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="staff-link" href="login.html" data-staff-link aria-label="Вход для сотрудников">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Вход для сотрудников</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg class="icon nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="error-page">
+    <div class="error-page__bg" aria-hidden="true">
+      <div class="grid-lines"></div>
+      <div class="error-page__glow"></div>
+    </div>
+
+    <div class="container error-page__inner">
+      <p class="eyebrow eyebrow--center">Ошибка маршрутизации архива</p>
+      <div class="error-page__code" data-code="404" aria-hidden="true">404</div>
+      <span class="error-page__stamp">Документ не найден</span>
+      <h1 class="error-page__title">Эта страница не прошла проверку допуска</h1>
+      <p class="error-page__text">Такого адреса нет в открытом архиве Фонда. Возможно, ссылка устарела, документ был перемещён или вы ошиблись в написании пути. Попробуйте вернуться на главную или найти нужный объект в каталоге.</p>
+
+      <div class="error-page__actions">
+        <a class="btn btn--primary btn--lg" href="index.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg>
+          <span>На главную</span>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="archive.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+          <span>Открыть архив</span>
+        </a>
+      </div>
+
+      <p class="error-page__hint">Код инцидента: SCP-404 · © <span data-year>2026</span> Фонд SCP</p>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/404.js"></script>
+</body>
+</html>

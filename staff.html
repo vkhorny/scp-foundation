@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Терминал сотрудника — Фонд SCP</title>
+  <meta name="description" content="Закрытый терминал сотрудника Фонда SCP для публикации и редактирования документов архива.">
+  <meta name="theme-color" content="#07090b">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page page--staff">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Фонд SCP — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+            <g stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+              <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+              <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+            </g>
+            <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ФОНД SCP</strong>
+          <small>Архив документов</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="archive.html" data-nav="archive">Архив</a>
+        <a href="index.html#about">О Фонде</a>
+        <a href="index.html#access">Доступ</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="net-status"><span class="net-status__dot" aria-hidden="true"></span>Сеть защищена</span>
+        <a class="staff-link is-authed" href="staff.html" data-staff-link aria-label="Терминал сотрудника">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg>
+          <span>Терминал</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg class="icon nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="staff-main">
+    <div class="container staff-wrap">
+      <!-- Проверка сессии -->
+      <div class="staff-gate" id="staff-loading">
+        <div class="staff-gate__card">
+          <span class="spinner spinner--lg" aria-hidden="true"></span>
+          <p class="eyebrow eyebrow--center">Служебная зона</p>
+          <h1 class="staff-gate__title">Проверяем ключ доступа</h1>
+          <p class="staff-gate__text">Подключаемся к GitHub и загружаем актуальную версию архива. Это займёт несколько секунд.</p>
+        </div>
+      </div>
+
+      <!-- Ошибка входа -->
+      <div class="staff-gate" id="staff-error" hidden></div>
+
+      <!-- Терминал -->
+      <div id="staff-app" hidden>
+        <header class="staff-head">
+          <div class="staff-head__copy">
+            <p class="eyebrow">Закрытая зона · Доступ подтверждён</p>
+            <h1 class="staff-head__title">Терминал сотрудника</h1>
+            <p class="staff-head__subtitle">Публикация и редактирование документов архива. Каждое изменение сохраняется отдельным коммитом в репозитории сайта.</p>
+          </div>
+          <div class="staff-user">
+            <div class="staff-user__avatar" data-user-avatar aria-hidden="true"></div>
+            <div class="staff-user__info">
+              <strong data-user-name>Сотрудник</strong>
+              <span data-user-login>@staff</span>
+            </div>
+            <button class="icon-btn" id="staff-logout" type="button" aria-label="Выйти из терминала" title="Выйти">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="console">
+          <!-- Боковая навигация -->
+          <aside class="console-nav" aria-label="Разделы терминала">
+            <div class="console-nav__group">
+              <p class="console-nav__label">Рабочая область</p>
+              <button class="console-link is-active" type="button" data-view="overview" aria-current="page">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                <span>Обзор</span>
+              </button>
+              <button class="console-link" type="button" data-view="documents">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+                <span>Документы</span>
+                <span class="console-link__badge" data-doc-count>—</span>
+              </button>
+              <button class="console-link console-link--new" type="button" data-action="new">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                <span>Новый документ</span>
+              </button>
+              <button class="console-link" type="button" data-view="team">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M17.5 14.1c2.1.8 3.5 2.9 3.5 5.9"/></svg>
+                <span>Сотрудники</span>
+              </button>
+            </div>
+
+            <div class="console-nav__group">
+              <p class="console-nav__label">Репозиторий</p>
+              <div class="console-repo">
+                <span class="console-repo__line">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"/><path d="M5 17a2 2 0 0 1 2-2h11"/><path d="M9 8h6"/></svg>
+                  <span data-repo-name>owner/repo</span>
+                </span>
+                <span class="console-repo__line">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10"/><path d="M18 10c0 4-6 3-9 5"/></svg>
+                  ветка <code data-branch>main</code>
+                </span>
+                <a class="console-repo__link" href="https://github.com" target="_blank" rel="noopener noreferrer" data-repo-link>
+                  Открыть на GitHub
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="console-nav__foot">
+              <a class="console-link" href="index.html">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                <span>Открыть сайт</span>
+              </a>
+              <button class="console-link console-link--danger" type="button" id="console-logout">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>
+                <span>Выйти</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Рабочая область -->
+          <div class="console-main">
+            <!-- ОБЗОР -->
+            <section class="console-view" data-view-panel="overview" aria-labelledby="view-overview-title">
+              <div class="view-head">
+                <div>
+                  <p class="eyebrow">Обзор</p>
+                  <h2 id="view-overview-title" data-greeting>С возвращением</h2>
+                  <p>Краткая сводка по открытому архиву и вашим последним изменениям.</p>
+                </div>
+                <button class="btn btn--primary" type="button" data-action="new">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  <span>Новый документ</span>
+                </button>
+              </div>
+
+              <div class="stat-grid" id="overview-stats">
+                <div class="stat-card"><div class="skeleton sk-line sk-w-50"></div><div class="skeleton sk-stat"></div><div class="skeleton sk-line sk-w-70"></div></div>
+                <div class="stat-card"><div class="skeleton sk-line sk-w-50"></div><div class="skeleton sk-stat"></div><div class="skeleton sk-line sk-w-70"></div></div>
+                <div class="stat-card"><div class="skeleton sk-line sk-w-50"></div><div class="skeleton sk-stat"></div><div class="skeleton sk-line sk-w-70"></div></div>
+                <div class="stat-card"><div class="skeleton sk-line sk-w-50"></div><div class="skeleton sk-stat"></div><div class="skeleton sk-line sk-w-70"></div></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__head">
+                  <div>
+                    <p class="eyebrow">Недавние изменения</p>
+                    <h3>Последние обновлённые документы</h3>
+                  </div>
+                  <button class="text-link" type="button" data-action="goto-documents">
+                    Все документы
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+                <div class="recent-list" id="recent-list">
+                  <div class="recent-skeleton"><div class="skeleton sk-line"></div><div class="skeleton sk-line sk-w-80"></div><div class="skeleton sk-line sk-w-60"></div></div>
+                </div>
+              </div>
+
+              <div class="console-tip">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.1"/></svg>
+                <p>После публикации изменения попадают в репозиторий и становятся видны читателям после обновления GitHub Pages — обычно в течение 1–2 минут. История всех правок сохраняется в коммитах.</p>
+              </div>
+            </section>
+
+            <!-- ДОКУМЕНТЫ -->
+            <section class="console-view" data-view-panel="documents" aria-labelledby="view-documents-title" hidden>
+              <div class="view-head">
+                <div>
+                  <p class="eyebrow">Архив</p>
+                  <h2 id="view-documents-title">Документы</h2>
+                  <p>Все материалы открытого архива. Редактируйте тексты, меняйте классификацию или удаляйте документы.</p>
+                </div>
+                <button class="btn btn--primary" type="button" data-action="new">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  <span>Новый документ</span>
+                </button>
+              </div>
+
+              <div class="docs-toolbar">
+                <div class="input-group docs-toolbar__search">
+                  <span class="input-group__icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                  </span>
+                  <input class="input" id="staff-search" type="search" placeholder="Поиск по номеру, названию или метке…" aria-label="Поиск по документам" autocomplete="off" spellcheck="false">
+                </div>
+                <span class="docs-toolbar__count" id="staff-doc-count-label" aria-live="polite"></span>
+              </div>
+
+              <div class="doc-table-wrap" id="staff-docs-list"></div>
+            </section>
+
+            <!-- РЕДАКТОР -->
+            <section class="console-view" data-view-panel="editor" aria-labelledby="view-editor-title" hidden>
+              <div class="view-head">
+                <div>
+                  <p class="eyebrow" data-editor-eyebrow>Новая публикация</p>
+                  <h2 id="view-editor-title" data-editor-title>Новый документ</h2>
+                  <p data-editor-subtitle>Заполните досье объекта. После публикации документ появится в открытом архиве.</p>
+                </div>
+                <button class="btn btn--ghost btn--sm" type="button" data-action="back-to-documents">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                  <span>К документам</span>
+                </button>
+              </div>
+
+              <form class="editor-form" id="article-form" novalidate autocomplete="off">
+                <div class="editor-layout">
+                  <div class="editor-main">
+                    <section class="panel form-section">
+                      <div class="form-section__head">
+                        <span class="form-section__num">01</span>
+                        <div>
+                          <h3>Основные сведения</h3>
+                          <p>Номер, название и классификация объекта.</p>
+                        </div>
+                      </div>
+
+                      <div class="form-grid">
+                        <div class="field" data-field="number">
+                          <label class="field__label" for="field-number"><span>Номер объекта *</span></label>
+                          <input class="input" id="field-number" name="number" type="text" placeholder="SCP-1421" autocomplete="off" spellcheck="false" maxlength="20" required>
+                          <p class="field__hint">Формат: SCP-1234 или SCP-1234-RU. Из номера формируется адрес документа.</p>
+                          <p class="field__error" data-error-for="number"></p>
+                        </div>
+
+                        <div class="field" data-field="objectClass">
+                          <label class="field__label" for="field-class"><span>Класс объекта *</span></label>
+                          <select class="select" id="field-class" name="objectClass" required>
+                            <option value="Safe">Safe — безопасный</option>
+                            <option value="Euclid">Euclid — эвклид</option>
+                            <option value="Keter">Keter — кетер</option>
+                            <option value="Thaumiel">Thaumiel — таумиэль</option>
+                            <option value="Apollyon">Apollyon — аполлион</option>
+                          </select>
+                          <p class="field__hint" data-class-hint>Объект изучен и надёжно сдерживается. Опасность минимальна.</p>
+                          <p class="field__error" data-error-for="objectClass"></p>
+                        </div>
+
+                        <div class="field field--full" data-field="title">
+                          <label class="field__label" for="field-title">
+                            <span>Название объекта *</span>
+                            <span class="field__counter" data-counter="title">0 / 80</span>
+                          </label>
+                          <input class="input" id="field-title" name="title" type="text" placeholder="Например, «Тихий этаж»" maxlength="90" required>
+                          <p class="field__error" data-error-for="title"></p>
+                        </div>
+
+                        <div class="field" data-field="status">
+                          <label class="field__label" for="field-status"><span>Статус *</span></label>
+                          <select class="select" id="field-status" name="status" required>
+                            <option value="contained">Содержится</option>
+                            <option value="monitored">Под наблюдением</option>
+                            <option value="uncontained">Не локализован</option>
+                            <option value="studied">Изучается</option>
+                            <option value="neutralized">Нейтрализован</option>
+                          </select>
+                          <p class="field__hint">Отображается на карточке и в шапке документа.</p>
+                          <p class="field__error" data-error-for="status"></p>
+                        </div>
+
+                        <div class="field" data-field="clearance">
+                          <label class="field__label" for="field-clearance"><span>Уровень допуска *</span></label>
+                          <input class="input" id="field-clearance" name="clearance" type="text" placeholder="3/1421" maxlength="18" autocomplete="off" spellcheck="false" required>
+                          <p class="field__hint">Уровень 1–5 / номер объекта. Подставляется автоматически по классу.</p>
+                          <p class="field__error" data-error-for="clearance"></p>
+                        </div>
+
+                        <div class="field field--full" data-field="tags">
+                          <label class="field__label" for="field-tags">
+                            <span>Метки</span>
+                            <span class="field__optional">до 6, через запятую</span>
+                          </label>
+                          <input class="input" id="field-tags" name="tags" type="text" placeholder="пространство, звук, здание" autocomplete="off">
+                          <p class="field__error" data-error-for="tags"></p>
+                        </div>
+
+                        <div class="field field--full" data-field="excerpt">
+                          <label class="field__label" for="field-excerpt">
+                            <span>Краткое описание *</span>
+                            <span class="field__counter" data-counter="excerpt">0 / 280</span>
+                          </label>
+                          <textarea class="textarea textarea--short" id="field-excerpt" name="excerpt" rows="3" placeholder="Одно-два предложения, которые читатели увидят на карточке документа." maxlength="300" required></textarea>
+                          <p class="field__error" data-error-for="excerpt"></p>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="panel form-section">
+                      <div class="form-section__head">
+                        <span class="form-section__num">02</span>
+                        <div>
+                          <h3>Содержание документа</h3>
+                          <p>Текст в формате упрощённого Markdown. HTML-теги не поддерживаются и экранируются.</p>
+                        </div>
+                      </div>
+
+                      <div class="markdown-hint" aria-label="Поддерживаемая разметка">
+                        <span class="markdown-hint__title">Разметка:</span>
+                        <code>**жирный**</code>
+                        <code>*курсив*</code>
+                        <code>&gt; цитата</code>
+                        <code>- список</code>
+                        <code>## подзаголовок</code>
+                      </div>
+
+                      <div class="field" data-field="containment">
+                        <label class="field__label" for="field-containment">
+                          <span>Условия содержания *</span>
+                          <span class="field__counter" data-counter="containment">0 символов</span>
+                        </label>
+                        <textarea class="textarea" id="field-containment" name="containment" rows="8" placeholder="Опишите, как объект содержится, кто имеет доступ и какие меры безопасности действуют." required></textarea>
+                        <p class="field__error" data-error-for="containment"></p>
+                      </div>
+
+                      <div class="field" data-field="description">
+                        <label class="field__label" for="field-description">
+                          <span>Описание *</span>
+                          <span class="field__counter" data-counter="description">0 символов</span>
+                        </label>
+                        <textarea class="textarea" id="field-description" name="description" rows="10" placeholder="Опишите внешний вид, свойства и поведение объекта." required></textarea>
+                        <p class="field__error" data-error-for="description"></p>
+                      </div>
+
+                      <div class="field" data-field="addendum">
+                        <label class="field__label" for="field-addendum">
+                          <span>Дополнения</span>
+                          <span class="field__optional">необязательно</span>
+                        </label>
+                        <textarea class="textarea" id="field-addendum" name="addendum" rows="7" placeholder="Инциденты, журналы наблюдений, примечания куратора. Используйте ## для подзаголовков."></textarea>
+                        <p class="field__error" data-error-for="addendum"></p>
+                      </div>
+                    </section>
+                  </div>
+
+                  <aside class="editor-side">
+                    <section class="panel publish-card">
+                      <h3 class="publish-card__title">Публикация</h3>
+                      <p class="publish-card__mode" data-editor-mode>
+                        <span class="status-badge status-badge--info"><span class="status-badge__dot" aria-hidden="true"></span>Новый документ</span>
+                      </p>
+
+                      <div class="publish-card__meta">
+                        <div><span>Автор</span><strong data-editor-author>—</strong></div>
+                        <div><span>Ветка</span><strong><code data-branch>main</code></strong></div>
+                        <div><span>Файл архива</span><strong><code>data/articles.json</code></strong></div>
+                      </div>
+
+                      <label class="checkbox publish-card__featured">
+                        <input type="checkbox" name="featured" id="field-featured">
+                        <span>
+                          <strong>Объект месяца</strong>
+                          Показать документ на главной странице в блоке «Досье под грифом». Предыдущий объект месяца перестанет быть главным.
+                        </span>
+                      </label>
+
+                      <div class="publish-card__notice">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.1"/></svg>
+                        <p>После нажатия кнопки мы создадим коммит в репозитории. Изменения появятся на сайте после обновления GitHub Pages — обычно через 1–2 минуты.</p>
+                      </div>
+
+                      <div class="form-alert form-alert--error" id="editor-error" role="alert" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/></svg>
+                        <span data-editor-error-text></span>
+                      </div>
+
+                      <div class="publish-card__actions">
+                        <button class="btn btn--primary btn--block" id="editor-submit" type="submit">
+                          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="7" rx="1"/></svg>
+                          <span data-submit-label>Опубликовать документ</span>
+                        </button>
+                        <button class="btn btn--ghost btn--block" id="editor-preview" type="button">
+                          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                          <span>Предпросмотр</span>
+                        </button>
+                        <button class="btn btn--quiet btn--block" id="editor-cancel" type="button">Отмена</button>
+                      </div>
+
+                      <p class="publish-card__dirty" data-dirty-hint hidden>Есть несохранённые изменения.</p>
+                    </section>
+                  </aside>
+                </div>
+              </form>
+            </section>
+
+            <!-- СОТРУДНИКИ -->
+            <section class="console-view" data-view-panel="team" aria-labelledby="view-team-title" hidden>
+              <div class="view-head">
+                <div>
+                  <p class="eyebrow">Команда</p>
+                  <h2 id="view-team-title">Доступ сотрудников</h2>
+                  <p>Сотрудники входят в терминал через собственные аккаунты GitHub. Публиковать документы могут только пользователи с ролью Write и выше.</p>
+                </div>
+                <a class="btn btn--ghost btn--sm" href="https://github.com" target="_blank" rel="noopener noreferrer" data-repo-access-link>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                  <span>Настройки доступа GitHub</span>
+                </a>
+              </div>
+
+              <div class="panel">
+                <div class="panel__head">
+                  <div>
+                    <p class="eyebrow">Репозиторий</p>
+                    <h3>Кто может публиковать документы</h3>
+                  </div>
+                  <button class="btn btn--ghost btn--sm" id="team-refresh" type="button">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+                    <span>Обновить</span>
+                  </button>
+                </div>
+                <div class="team-list" id="team-list"></div>
+              </div>
+
+              <div class="panel team-invite-panel" id="team-invite-panel" hidden>
+                <div class="panel__head">
+                  <div>
+                    <p class="eyebrow">Пригласить</p>
+                    <h3>Добавить сотрудника</h3>
+                  </div>
+                </div>
+                <form class="team-invite-form" id="team-invite-form" novalidate>
+                  <div class="input-group team-invite-form__input">
+                    <span class="input-group__icon" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.2"/><path d="M4 20c0-3.3 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M18 9v6"/><path d="M15 12h6"/></svg>
+                    </span>
+                    <input class="input" id="team-username" name="username" type="text" placeholder="GitHub username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub username нового сотрудника">
+                  </div>
+                  <button class="btn btn--primary" id="team-invite-submit" type="submit">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.2"/><path d="M4 20c0-3.3 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M18 9v6"/><path d="M15 12h6"/></svg>
+                    <span>Пригласить</span>
+                  </button>
+                </form>
+                <div class="form-alert form-alert--error" id="team-error" role="alert" hidden></div>
+                <p class="field__hint team-invite-panel__hint">Пользователь получит приглашение стать коллаборатором репозитория с ролью Write. После принятия приглашения он сможет войти в терминал по своему ключу доступа. Для управления командой ключ администратора должен иметь разрешение <strong>Administration: Read and write</strong>.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <p class="staff-foot">© <span data-year>2026</span> Фонд SCP · Служебный терминал · Все изменения фиксируются в истории коммитов GitHub</p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/staff.js"></script>
+</body>
+</html>

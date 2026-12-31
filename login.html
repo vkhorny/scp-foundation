@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Вход для сотрудников — Фонд SCP</title>
+  <meta name="description" content="Терминал сотрудника Фонда SCP: вход для публикации и редактирования документов архива. Публичный просмотр доступен без авторизации.">
+  <meta name="theme-color" content="#07090b">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page page--login">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Фонд SCP — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+            <g stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+              <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+              <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+            </g>
+            <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ФОНД SCP</strong>
+          <small>Архив документов</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="archive.html" data-nav="archive">Архив</a>
+        <a href="index.html#about">О Фонде</a>
+        <a href="index.html#access">Доступ</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="net-status"><span class="net-status__dot" aria-hidden="true"></span>Сеть защищена</span>
+        <a class="staff-link" href="login.html" data-staff-link aria-label="Вход для сотрудников">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Вход для сотрудников</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg class="icon nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="login-main">
+    <div class="login-shell">
+      <section class="login-aside" aria-labelledby="login-aside-title">
+        <div class="login-aside__bg" aria-hidden="true">
+          <div class="grid-lines"></div>
+          <div class="login-aside__glow"></div>
+          <div class="login-aside__emblem">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.4"/>
+              <g stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M32 4.5v19.5"/><path d="m25 17 7 8 7-8"/>
+                <path d="M32 4.5v19.5" transform="rotate(120 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(120 32 32)"/>
+                <path d="M32 4.5v19.5" transform="rotate(240 32 32)"/><path d="m25 17 7 8 7-8" transform="rotate(240 32 32)"/>
+              </g>
+              <circle cx="32" cy="32" r="6.5" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="login-aside__inner">
+          <div>
+            <p class="eyebrow">Служебный контур</p>
+            <h1 class="login-aside__title" id="login-aside-title">Терминал<br>сотрудника</h1>
+            <p class="lead login-aside__lead">Здесь начинается работа с архивом: публикация новых документов, редактирование существующих досье и контроль открытой версии сайта.</p>
+
+            <ul class="login-perks">
+              <li>
+                <span class="login-perks__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+                </span>
+                <div><strong>Публикация документов</strong><span>Новые объекты появляются в архиве сразу после сохранения.</span></div>
+              </li>
+              <li>
+                <span class="login-perks__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg>
+                </span>
+                <div><strong>Редактирование и удаление</strong><span>Правьте тексты, меняйте классы и статусы, управляйте составом архива.</span></div>
+              </li>
+              <li>
+                <span class="login-perks__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div><strong>Только для сотрудников</strong><span>Права подтверждает GitHub: без роли Write в репозитории вход невозможен.</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="login-aside__foot">
+            <p class="login-aside__motto">Secure · Contain · Protect</p>
+            <blockquote>«Мы не существуем. Нас нет. Но работа должна быть сделана».</blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="login-panel" aria-label="Форма входа">
+        <div class="login-panel__inner">
+          <div class="login-already" id="login-already" hidden>
+            <span class="login-already__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7L16 9"/></svg>
+            </span>
+            <p class="eyebrow">Сессия активна</p>
+            <h2>Вы уже в системе</h2>
+            <p class="login-already__text">Вход выполнен как <strong data-session-name>—</strong> <span class="login-already__login" data-session-login></span>. Можно продолжить работу в терминале сотрудника.</p>
+            <div class="login-already__actions">
+              <a class="btn btn--primary btn--lg" href="staff.html">
+                Перейти в терминал
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <button class="btn btn--ghost" type="button" id="logout-from-login">Выйти из аккаунта</button>
+            </div>
+          </div>
+
+          <div id="login-form-wrap">
+            <div class="login-panel__head">
+              <p class="eyebrow">Вход в систему</p>
+              <h2>Доступ для сотрудников</h2>
+              <p>Обычные посетители могут свободно читать архив без входа. Для публикации и редактирования документов нужен служебный ключ.</p>
+            </div>
+
+            <div class="form-alert form-alert--info login-config" id="login-config-note" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.1"/></svg>
+              <span>Терминал ещё не подключён к репозиторию. Публичный архив работает как обычно, а вход сотрудников станет доступен после настройки <code>assets/js/config.js</code>.</span>
+            </div>
+
+            <div class="form-alert form-alert--error" id="login-error" role="alert" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/></svg>
+              <span id="login-error-text"></span>
+            </div>
+
+            <form class="login-form" id="login-form" novalidate>
+              <div class="field" id="token-field">
+                <label class="field__label" for="token-input">
+                  <span>Служебный ключ доступа</span>
+                  <span class="field__optional">Fine-grained token</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group__icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+                  </span>
+                  <input class="input input--with-action" id="token-input" name="token" type="password" placeholder="github_pat_••••••••••••••••" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="token-hint token-error" required>
+                  <button class="input-group__action" id="token-toggle" type="button" aria-label="Показать ключ" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <p class="field__hint" id="token-hint">Ключ хранится только в этой вкладке до её закрытия и отправляется исключительно в GitHub API для проверки и публикации.</p>
+                <p class="field__error" id="token-error"></p>
+              </div>
+
+              <button class="btn btn--primary btn--lg btn--block" id="login-submit" type="submit">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <span>Войти в терминал</span>
+              </button>
+            </form>
+
+            <div class="login-divider"><span>или</span></div>
+
+            <a class="btn btn--ghost btn--block" href="archive.html">Вернуться в публичный архив</a>
+
+            <div class="login-trust">
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                Проверка прав через GitHub
+              </span>
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                Соединение с api.github.com
+              </span>
+            </div>
+          </div>
+
+          <section class="howto" id="howto" aria-labelledby="howto-title">
+            <div class="howto__head">
+              <div>
+                <p class="eyebrow">Инструкция</p>
+                <h3 id="howto-title">Как получить доступ</h3>
+              </div>
+              <span class="howto__badge">3 шага</span>
+            </div>
+
+            <ol class="howto__steps">
+              <li>
+                <span class="howto__num">01</span>
+                <div>
+                  <h4>Получите приглашение</h4>
+                  <p>Администратор архива должен добавить вашу учётную запись GitHub в репозиторий сайта с ролью <strong>Write</strong>. Примите приглашение в письме или в разделе уведомлений GitHub.</p>
+                </div>
+              </li>
+              <li>
+                <span class="howto__num">02</span>
+                <div>
+                  <h4>Создайте ключ доступа</h4>
+                  <p>Откройте <a class="inline-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">создание fine-grained токена<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>. В поле <em>Repository access</em> выберите <strong>Only select repositories</strong> и укажите <span data-repo-slug>репозиторий архива</span>. В разделе <em>Permissions</em> → <em>Repository permissions</em> выдайте <strong>Contents: Read and write</strong> — доступ <em>Metadata: Read-only</em> добавится автоматически.</p>
+                </div>
+              </li>
+              <li>
+                <span class="howto__num">03</span>
+                <div>
+                  <h4>Войдите в терминал</h4>
+                  <p>Скопируйте созданный ключ и вставьте его в поле выше. Сайт проверит ключ и наличие прав на запись в репозиторий. После входа вы сможете публиковать, редактировать и удалять документы.</p>
+                </div>
+              </li>
+            </ol>
+
+            <p class="howto__note">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.1"/></svg>
+              <span>Ключ доступа — это не пароль от GitHub. Его можно в любой момент отозвать в настройках GitHub, и сессия сотрудника перестанет действовать.</span>
+            </p>
+          </section>
+
+          <p class="login-copyright">© <span data-year>2026</span> Фонд SCP · Публичный архив документов</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/login.js"></script>
+</body>
+</html>
